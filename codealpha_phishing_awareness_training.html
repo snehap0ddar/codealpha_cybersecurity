@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodeAlpha | Interactive Phishing Awareness Academy</title>
+<style>
+:root{--navy:#10233f;--blue:#2864ad;--teal:#008f83;--bg:#f3f6fb;--ink:#243247;--muted:#627187;--line:#dce4ee;--good:#e8f7ee;--bad:#fff0ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,sans-serif}
+header{background:linear-gradient(120deg,#10233f,#1e4774);color:white;padding:30px max(5vw,20px)}
+header small{color:#7ce0d2;font-weight:bold;letter-spacing:1.2px}header h1{margin:8px 0;font-size:clamp(2rem,4vw,3rem);line-height:1.12}header p{max-width:780px;color:#dce8f5;margin-bottom:0}
+.layout{max-width:1180px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:250px 1fr;gap:20px}
+nav{align-self:start;position:sticky;top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 4px 18px #15243a0b}
+nav strong{display:block;margin:3px 8px 10px;color:var(--navy)}nav button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:9px;color:var(--ink);cursor:pointer;margin:3px 0;font-size:14px}
+nav button.active,nav button:hover{background:#eaf2fc;color:#174f91;font-weight:bold}
+.progress{height:7px;background:#e7edf5;border-radius:9px;margin:12px 8px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}
+main{min-width:0}.page{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px);box-shadow:0 4px 18px #15243a0b}.page.active{display:block}
+h2{color:var(--navy);margin:0 0 12px}h3{color:#245b98;margin-top:18px}.eyebrow{color:var(--teal);font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.tile{background:#f3f7fc;border:1px solid #e5ebf3;border-radius:11px;padding:15px}.tile h3{margin:0 0 6px}.callout{background:#eaf7f5;border-left:4px solid var(--teal);padding:13px 16px;border-radius:8px;margin:16px 0}
+ul,ol{padding-left:23px}li{margin:8px 0}.muted{color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{border:0;background:var(--blue);color:white;border-radius:8px;padding:11px 17px;font-weight:bold;cursor:pointer}.btn.secondary{background:#eaf0f7;color:#214b7d}.btn:disabled{opacity:.5;cursor:not-allowed}
+.sample{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fbfcfe}.emailhead{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}.redflag{background:#fff1d9;border-radius:5px;padding:1px 4px}.reveal{display:none;margin-top:12px;padding:12px;background:#fff8e9;border-radius:8px}.reveal.show{display:block}
+.option{display:block;width:100%;text-align:left;background:#fff;border:1px solid #cbd6e4;border-radius:9px;padding:12px;margin:8px 0;cursor:pointer;color:var(--ink)}.option:hover{border-color:var(--blue);background:#f5f9ff}.option:disabled{opacity:1;cursor:default}.option.correct{background:var(--good);border-color:#2c9a5b}.option.wrong{background:var(--bad);border-color:#d35b55}
+.feedback{font-weight:bold;margin:8px 0}.qcard{padding:15px 0;border-bottom:1px solid var(--line)}.scorebox{background:#eef5fc;border-radius:10px;padding:14px;margin:15px 0}.result-panel{display:none;margin:20px 0;padding:22px;border:1px solid #cfe0ef;border-radius:14px;background:linear-gradient(135deg,#f3f8ff,#f0fbf8)}.result-panel.show{display:block}.result-panel h3{margin-top:0;color:var(--navy)}.result-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:16px 0}.result-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}.result-stat strong{display:block;font-size:1.5rem;color:var(--navy)}.improve-list li{margin:6px 0}.thankyou{font-size:1.08rem;font-weight:bold;color:#08796f}
+footer{text-align:center;color:var(--muted);padding:26px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav{position:static}nav .navitems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.progress{margin-top:10px}}
+</style>
+</head>
+<body>
+<header><small>CODEALPHA · CYBER SECURITY · TASK 2</small><h1>Phishing Awareness Academy</h1><p>An interactive, step-by-step training module. Learn to spot suspicious messages, inspect websites, make safe decisions, and test your knowledge.</p></header>
+<div class="layout">
+<nav aria-label="Course navigation"><strong>Course contents</strong><div class="navitems" id="navitems"></div><div class="progress"><span id="progressbar"></span></div><small class="muted" id="progresslabel" style="padding:0 8px">0 of 7 sections completed</small></nav>
+<main>
+<section class="page active" id="p0"><div class="eyebrow">Welcome · Start here</div><h2>Welcome to your phishing awareness course</h2><p>Phishing is one of the most common ways criminals try to steal information or gain access to systems. This short course uses examples and activities to help you make safer decisions.</p><div class="grid"><div class="tile"><h3>Learn</h3><p>Understand phishing and social engineering.</p></div><div class="tile"><h3>Practice</h3><p>Inspect a sample email and identify warning signs.</p></div><div class="tile"><h3>Test</h3><p>Complete an 8-question quiz and review explanations.</p></div></div><div class="callout"><b>Learning goals:</b> identify suspicious senders and links, recognize manipulation tactics, check website addresses, and know how to report an incident.</div><div class="actions"><button class="btn" onclick="go(1)">Start lesson 1 →</button></div></section>
+<section class="page" id="p1"><div class="eyebrow">Lesson 1 of 5</div><h2>What is phishing?</h2><p>Phishing is a form of social engineering. An attacker pretends to be a trusted person or organization to persuade someone to reveal information, send money, open an attachment, or visit a harmful website.</p><h3>Common types</h3><div class="grid"><div class="tile"><h3>Email phishing</h3><p>Mass emails pretending to be banks, delivery companies, or online services.</p></div><div class="tile"><h3>Spear phishing</h3><p>Personalized messages aimed at a particular person or team.</p></div><div class="tile"><h3>Whaling</h3><p>Targeted impersonation of executives or senior staff.</p></div><div class="tile"><h3>Smishing / vishing</h3><p>Phishing through SMS messages or voice calls.</p></div><div class="tile"><h3>Business Email Compromise</h3><p>Fake or compromised business email used to request payments or sensitive data.</p></div></div><h3>Why do attackers do it?</h3><ul><li>Steal passwords, payment details, or personal information.</li><li>Gain access to business accounts and internal systems.</li><li>Trick employees into making fraudulent payments.</li><li>Deliver malware through links or attachments.</li></ul><div class="actions"><button class="btn secondary" onclick="go(0)">← Back</button><button class="btn" onclick="complete(1);go(2)">Next: manipulation tactics →</button></div></section>
+<section class="page" id="p2"><div class="eyebrow">Lesson 2 of 5</div><h2>How attackers manipulate people</h2><p>Phishing often works by triggering an emotional reaction before the recipient has time to verify the request.</p><div class="grid"><div class="tile"><h3>Urgency</h3><p>“Your account will be closed in 10 minutes.”</p></div><div class="tile"><h3>Authority</h3><p>“The director needs this payment immediately.”</p></div><div class="tile"><h3>Fear</h3><p>“Unusual activity detected — verify now.”</p></div><div class="tile"><h3>Reward / curiosity</h3><p>“Claim your prize” or “Open the confidential file.”</p></div><div class="tile"><h3>Secrecy</h3><p>“Do not tell anyone; this request is confidential.”</p></div></div><div class="callout"><b>Remember:</b> pressure is a reason to slow down, not a reason to act faster. Verify unusual requests using a separate, trusted channel.</div><h3>Quick check</h3><p>A message says: “I am the CEO. Buy gift cards now and send me the codes. I am in a meeting, so do not call.” What is the biggest warning sign?</p><div id="quickcheck"></div><div id="quickfeedback" class="feedback" aria-live="polite"></div><div class="actions"><button class="btn secondary" onclick="go(1)">← Back</button><button class="btn" onclick="complete(2);go(3)">Next: inspect an email →</button></div></section>
+<section class="page" id="p3"><div class="eyebrow">Interactive activity</div><h2>Can you spot the phishing email?</h2><p>Read the sample below. Select “Reveal warning signs” to compare your observations with the clues.</p><div class="sample"><div class="emailhead"><b>From:</b> IT Support <span class="muted">&lt;helpdesk@company-security-login.example&gt;</span><br><b>Subject:</b> <span class="redflag">URGENT</span>: Your mailbox will be disabled today</div><p>Hello User,</p><p>We detected a problem with your mailbox. Your account will be disabled unless you <span class="redflag">verify your password immediately</span>.</p><p><a href="#" onclick="event.preventDefault();document.getElementById('linknote').classList.toggle('show')">https://company.example.verify-account.security-check.invalid</a></p><p>Do not contact the IT team because this automated process must be completed privately.</p><p>Regards,<br>IT Support Team</p><div id="linknote" class="reveal">Training example only: the displayed address contains misleading extra domain sections and ends in <b>.invalid</b>. Never open suspicious links.</div></div><div class="actions"><button class="btn" onclick="document.getElementById('flags').classList.toggle('show')">Reveal warning signs</button></div><div id="flags" class="reveal"><b>Warning signs in this example:</b><ul><li>The sender address is unusual and does not clearly match the organization's official domain.</li><li>It creates urgency by threatening account closure.</li><li>It asks for a password through a message link.</li><li>The link uses a confusing, misleading domain.</li><li>It tells the recipient not to contact IT, encouraging secrecy.</li></ul><b>Safer action:</b> do not click or reply. Open the known company portal separately and report the message to IT.</div><h3>How to inspect a message</h3><ul><li>Check the full sender address, not only the display name.</li><li>Hover over a link to inspect its destination without clicking.</li><li>Be cautious with unexpected attachments and login requests.</li><li>Look for pressure, secrecy, unusual payment requests, or requests to bypass procedures.</li></ul><div class="actions"><button class="btn secondary" onclick="go(2)">← Back</button><button class="btn" onclick="complete(3);go(4)">Next: fake websites →</button></div></section>
+<section class="page" id="p4"><div class="eyebrow">Lesson 4 of 5</div><h2>Spotting fake websites</h2><p>A fraudulent website may copy the colors, logo, and layout of a real service. The address bar is an important clue.</p><div class="grid"><div class="tile"><h3>Check the domain</h3><p>Look for swapped letters, extra words, misspellings, and misleading subdomains.</p></div><div class="tile"><h3>Do not rely on HTTPS</h3><p>A padlock means the connection is encrypted. It does not prove the website is genuine.</p></div><div class="tile"><h3>Use a known route</h3><p>Type the official address yourself or use a saved bookmark.</p></div></div><h3>Mini activity: choose the safer approach</h3><p>You receive a message with a link to your bank. What should you do?</p><div id="sitecheck"></div><div id="sitefeedback" class="feedback" aria-live="polite"></div><h3>Real-world examples</h3><p>The FBI has documented Business Email Compromise cases where criminals impersonated executives or vendors and sent convincing payment requests. In one reported case, a fake executive-and-lawyer request led an employee to initiate a wire transfer of more than $737,000. The lesson is to verify payment requests separately, using a known contact method.</p><p>Source: <a href="https://www.fbi.gov/news/stories/business-e-mail-compromise/business-e-mail-compromise" target="_blank" rel="noopener">FBI — Business E-Mail Compromise</a>.</p><div class="actions"><button class="btn secondary" onclick="go(3)">← Back</button><button class="btn" onclick="complete(4);go(5)">Next: respond safely →</button></div></section>
+<section class="page" id="p5"><div class="eyebrow">Lesson 5 of 5</div><h2>Responding and protecting yourself</h2><h3>If you receive a suspicious message</h3><ol><li>Pause. Do not click, reply, download attachments, scan QR codes, or share credentials.</li><li>Verify independently using a known phone number, official app, or trusted website.</li><li>Report it through your organization's phishing-reporting process or email provider.</li></ol><h3>If you already clicked or shared information</h3><ol><li>Notify your IT/security team immediately.</li><li>Change the affected password from a trusted device and enable MFA.</li><li>If you reused that password, change it on other accounts too.</li><li>If money was sent, contact the bank immediately.</li></ol><h3>Everyday protection checklist</h3><ul><li>Use unique passwords and a password manager.</li><li>Enable multi-factor authentication; use phishing-resistant MFA where available.</li><li>Keep your operating system, browser, and security software updated.</li><li>Confirm unusual requests for money, credentials, gift cards, or confidential files through a second channel.</li><li>Report suspicious messages even if you did not click.</li></ul><div class="callout"><b>Golden rule:</b> stop, inspect, verify, and report.</div><div class="actions"><button class="btn secondary" onclick="go(4)">← Back</button><button class="btn" onclick="complete(5);go(6)">Take the final quiz →</button></div></section>
+<section class="page" id="p6"><div class="eyebrow">Final assessment</div><h2>Knowledge check: 8 questions</h2><p>Choose one answer for each question. You will see feedback and explanations immediately. Complete all questions to see your final score.</p><div id="quiz"></div><div class="scorebox" id="score" aria-live="polite"><b>Score: 0 / 8 · Answered: 0 / 8</b></div><section class="result-panel" id="finalReport" aria-live="polite"></section><div class="actions"><button class="btn secondary" onclick="resetQuiz()">Restart quiz</button><button class="btn" onclick="go(5)">Review lessons</button></div><h3>References</h3><ul><li>José Manuel Ortega, <em>Mastering Python for Networking and Security</em>, Packt Publishing, 2018 (technical reference for Task 1).</li><li><a href="https://www.cisa.gov/sites/default/files/2025-03/Phishing%20Guidance%20-%20Stopping%20the%20Attack%20Cycle%20at%20Phase%20One%20508.pdf" target="_blank" rel="noopener">CISA — Phishing Guidance: Stopping the Attack Cycle at Phase One</a>.</li><li><a href="https://www.fbi.gov/news/stories/business-e-mail-compromise/business-e-mail-compromise" target="_blank" rel="noopener">FBI — Business E-Mail Compromise</a>.</li></ul></section>
+</main></div><footer>CodeAlpha Cyber Security Internship · Interactive Phishing Awareness Training</footer>
+<script>
+const names=["Welcome","What is phishing?","Manipulation tactics","Spot the email","Fake websites","Respond safely","Final quiz"];
+let completed=new Set();
+const nav=document.getElementById("navitems");
+names.forEach((n,i)=>{let b=document.createElement("button");b.textContent=(i+1)+". "+n;b.id="nav"+i;b.onclick=()=>go(i);nav.appendChild(b)});
+function go(i){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("p"+i).classList.add("active");document.querySelectorAll("nav button").forEach((b,j)=>b.classList.toggle("active",j===i));window.scrollTo({top:0,behavior:"smooth"})}
+function complete(i){completed.add(i);let count=completed.size;document.getElementById("progressbar").style.width=(count/6*100)+"%";document.getElementById("progresslabel").textContent=count+" of 6 learning sections completed"}
+function singleChoice(target,feedback,options,correct,why){let root=document.getElementById(target);options.forEach((t,i)=>{let b=document.createElement("button");b.className="option";b.textContent=t;b.onclick=()=>{[...root.children].forEach(x=>x.disabled=true);b.classList.add(i===correct?"correct":"wrong");document.getElementById(feedback).textContent=(i===correct?"Correct. ":"Not quite. ")+why};root.appendChild(b)})}
+singleChoice("quickcheck","quickfeedback",["The sender uses the CEO's name.","The request is urgent, secret, and asks for gift-card codes.","The CEO says they are in a meeting."],1,"Correct. Urgency, secrecy, and unusual payment methods are strong warning signs. Verify using a known contact method.");
+singleChoice("sitecheck","sitefeedback",["Click the link because the message uses your bank's logo.","Reply to the message and ask if it is genuine.","Open your bank's official app or type its known website address yourself."],2,"Correct. Use a known route to the service instead of a link in an unexpected message.");
+const quiz=[
+{q:"What is phishing?",a:["A way to improve internet speed.","A social-engineering attempt to trick someone into revealing information or taking an unsafe action.","A method of backing up files."],c:1,w:"Phishing uses impersonation and deception to persuade people to disclose information or perform unsafe actions."},
+{q:"Which is an example of spear phishing?",a:["A generic advert sent to everyone.","A personalized fake message targeting a specific employee.","A software update from a verified app store."],c:1,w:"Spear phishing is targeted and often uses personal or workplace details to appear convincing."},
+{q:"An email says your account will be closed in 10 minutes unless you sign in. What should you do?",a:["Click quickly to avoid losing access.","Forward it to everyone.","Use the known official sign-in route separately and report the email."],c:2,w:"Do not use the message link. Verify through a trusted route and report the message."},
+{q:"A website displays a padlock and HTTPS. What does that prove?",a:["The website is definitely genuine.","The connection is encrypted, but the site may still be fake.","The website belongs to your bank."],c:1,w:"HTTPS protects the connection; it does not establish that the website operator is trustworthy."},
+{q:"Your manager emails you to urgently change a supplier's bank details. What is safest?",a:["Verify through a known phone number and follow payment-change controls.","Make the change because the display name matches.","Reply to the same email asking for confirmation."],c:0,w:"Confirm payment changes out-of-band using a previously verified contact method."},
+{q:"Which detail is a warning sign in a suspicious message?",a:["A request to keep the matter secret and bypass normal approval.","A message you expected from a known contact.","A link to a website you typed yourself."],c:0,w:"Secrecy and requests to bypass normal procedures are common social-engineering tactics."},
+{q:"You entered your password on a suspicious page. What should you do first?",a:["Wait and see if anything happens.","Notify IT/security, then change the password from a trusted device and secure the account.","Send the link to colleagues to ask what they think."],c:1,w:"Report promptly and protect the affected account. Change reused passwords and enable MFA."},
+{q:"What is the safest way to check an unexpected payment request?",a:["Trust it if the email has the company logo.","Use the phone number in the suspicious email.","Contact the requester through a previously verified phone number or channel."],c:2,w:"A separate, trusted channel helps prevent an attacker from controlling the verification conversation."}
+];
+let answers={};
+function renderQuiz(){let root=document.getElementById("quiz");root.innerHTML="";answers={};quiz.forEach((q,i)=>{let d=document.createElement("div");d.className="qcard";let h=document.createElement("h3");h.textContent="Question "+(i+1)+": "+q.q;d.appendChild(h);q.a.forEach((a,j)=>{let b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+j)+". "+a;b.onclick=()=>answer(i,j,d);d.appendChild(b)});let f=document.createElement("div");f.className="feedback";f.id="f"+i;d.appendChild(f);root.appendChild(d)});updateScore()}
+function answer(i,j,d){if(answers[i]!==undefined)return;answers[i]=j;let q=quiz[i];[...d.querySelectorAll("button")].forEach((b,k)=>{b.disabled=true;if(k===q.c)b.classList.add("correct");else if(k===j)b.classList.add("wrong")});document.getElementById("f"+i).textContent=(j===q.c?"Correct. ":"Not quite. ")+q.w;updateScore()}
+function updateScore(){
+  let done=Object.keys(answers).length;
+  let score=Object.keys(answers).filter(i=>answers[i]===quiz[i].c).length;
+  let s=document.getElementById("score");
+  s.innerHTML="<b>Score: "+score+" / 8 · Answered: "+done+" / 8</b>"+
+    (done===8?"<br><b>"+(score===8?"Perfect score! Excellent work.":score>=6?"Great work! Review any missed answers.":"Review the lessons and try again.")+"</b>":"");
+  if(done===8) showFinalReport(score);
+  else document.getElementById("finalReport").classList.remove("show");
+}
+function showFinalReport(score){
+  const report=document.getElementById("finalReport");
+  const percent=Math.round((score/quiz.length)*100);
+  const missed=quiz.map((q,i)=>({q,i})).filter(item=>answers[item.i]!==item.q.c);
+  const topics={
+    0:"Phishing basics",
+    1:"Targeted phishing (spear phishing)",
+    2:"Recognising urgency and suspicious links",
+    3:"Website security and HTTPS",
+    4:"Verifying payment or bank-detail changes",
+    5:"Social-engineering warning signs",
+    6:"What to do after sharing a password",
+    7:"Safe verification of payment requests"
+  };
+  let improvement="";
+  if(missed.length){
+    improvement="<h3>Topics to improve</h3><p>Give these areas another look before you finish:</p><ul class='improve-list'>"+
+      missed.map(item=>"<li><b>"+topics[item.i]+"</b> — Revisit Question "+(item.i+1)+" and read the explanation shown above.</li>").join("")+
+      "</ul>";
+  }else{
+    improvement="<h3>Areas to improve</h3><p>You answered every question correctly. Keep practising these habits and stay alert to new phishing techniques.</p>";
+  }
+  let message=score===8
+    ?"Outstanding! You demonstrated excellent phishing-awareness knowledge."
+    :score>=6
+    ?"Well done! You have a good understanding. Review the missed topics to make your skills even stronger."
+    :"Thank you for completing the quiz. This is a great starting point—review the lessons above and try the quiz again to build confidence.";
+  report.innerHTML=
+    "<div class='eyebrow'>Course complete · Your learning report</div>"+
+    "<h2>Thank you for completing the training!</h2>"+
+    "<p class='thankyou'>"+message+"</p>"+
+    "<div class='result-stats'>"+
+      "<div class='result-stat'><strong>"+doneCount()+" / 8</strong>Answered</div>"+
+      "<div class='result-stat'><strong>"+score+" / 8</strong>Correct</div>"+
+      "<div class='result-stat'><strong>"+(8-score)+"</strong>Incorrect</div>"+
+      "<div class='result-stat'><strong>"+percent+"%</strong>Final score</div>"+
+    "</div>"+
+    "<h3>Your performance</h3><p>You answered all 8 questions and got <b>"+score+"</b> correct. "+
+    (score>=6?"You reached the course pass target of 6 correct answers.":"You did not reach the course pass target of 6 correct answers yet.")+
+    "</p>"+improvement+
+    "<div class='callout'><b>Remember:</b> pause, inspect, verify, and report. Never let urgency or pressure make the decision for you.</div>"+
+    "<p class='thankyou'>Thank you for learning with CodeAlpha Phishing Awareness Academy. Stay safe online!</p>"+
+    "<div class='actions'><button class='btn secondary' onclick='resetQuiz()'>Retake the quiz</button><button class='btn' onclick='go(1)'>Review the lessons</button></div>";
+  report.classList.add("show");
+  complete(6);
+}
+function doneCount(){return Object.keys(answers).length}
+function resetQuiz(){renderQuiz();document.getElementById("finalReport").classList.remove("show");go(6)}
+renderQuiz();
+</script></body></html>
